@@ -172,6 +172,11 @@ main>section:not(.hero){content-visibility:auto;contain-intrinsic-size:auto 1000
 .btn .arrow{transition:transform .3s var(--ease)}
 .btn:hover .arrow{transform:translateX(4px)}
 .btns{display:flex;flex-wrap:wrap;gap:12px}
+/* Botón magnético: con mouse, el botón y su texto se acercan un poco al cursor y vuelven con un rebote suave */
+.mag{transition:color .3s,border-color .3s,transform .7s cubic-bezier(.2,1.6,.4,1)}
+.mag .mag-in{display:inline-flex;align-items:center;gap:10px;transition:transform .7s cubic-bezier(.2,1.6,.4,1)}
+.mag.pull,.mag.pull .mag-in{transition:color .3s,border-color .3s,transform .18s ease-out}
+.btn:active{scale:.97}
 .wa-i{width:22px;height:22px;fill:currentColor;flex:none}
 .hero-links{display:flex;flex-wrap:wrap;gap:6px 20px;margin-top:16px}
 .cv-link{display:inline-flex;align-items:center;min-height:44px;font-weight:600;font-size:var(--t-small);color:var(--text2);text-underline-offset:4px}
@@ -772,6 +777,21 @@ footer a:hover{color:var(--accent-txt);text-decoration:underline}
 
 <script>
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+// Botones magnéticos (solo con mouse y si la persona no pidió menos movimiento)
+if (!reduce && matchMedia('(pointer:fine)').matches) {
+  document.querySelectorAll('.hero .btns .btn, .contact .btns .btn').forEach(b => {
+    const inner = document.createElement('span'); inner.className = 'mag-in';
+    inner.append(...b.childNodes); b.append(inner); b.classList.add('mag');
+    b.addEventListener('pointermove', e => {
+      const r = b.getBoundingClientRect(), x = e.clientX - r.left - r.width / 2, y = e.clientY - r.top - r.height / 2;
+      b.classList.add('pull');
+      b.style.transform = `translate(${x * .22}px, ${y * .35}px)`;
+      inner.style.transform = `translate(${x * .1}px, ${y * .15}px)`;
+    });
+    b.addEventListener('pointerleave', () => { b.classList.remove('pull'); b.style.transform = inner.style.transform = ''; });
+  });
+}
 const store = { get(k){ try { return localStorage.getItem(k); } catch(e){ return null; } }, set(k,v){ try { localStorage.setItem(k,v); } catch(e){} } };
 const root = document.documentElement;
 
