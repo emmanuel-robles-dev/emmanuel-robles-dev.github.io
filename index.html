@@ -289,7 +289,7 @@ main>section:not(.hero){content-visibility:auto;contain-intrinsic-size:auto 1000
 .slide{position:absolute;top:0;left:0;width:100%;opacity:0;transition:opacity .7s var(--ease)}
 img.slide{height:auto}
 .slide.fill{height:100%;background:#000}
-.slide.fill>video{width:100%;height:100%;object-fit:cover}
+.slide.fill>video{width:100%;height:100%;object-fit:contain}
 .slide.active{opacity:1;z-index:1}
 /* Hero: baja solo. Proyectos: la persona hace scroll dentro de la pantalla */
 .auto img.slide.active{animation:pan var(--pan,12s) cubic-bezier(.45,0,.55,1) .8s both}
@@ -548,7 +548,7 @@ footer a:hover{color:var(--accent-txt);text-decoration:underline}
             <img class="slide" style="--pan:9s" data-url="hospedajemunza3.com" data-label="Sitio web de hotelería" data-name="Hospedaje Munza 3"
               data-src="media/pages/hero-munza-d-1200.webp" data-srcset="media/pages/hero-munza-d-800.webp 800w, media/pages/hero-munza-d-1200.webp 1200w, media/pages/hero-munza-d-1600.webp 1600w" sizes="(max-width:960px) 92vw, 56vw"
               alt="Hospedaje Munza 3 en computador" width="1600" height="5600" decoding="async">
-            <div class="slide fill" data-url="Proyecto Contador · demo con datos ficticios" data-label="Producto propio de automatización" data-name="Proyecto Contador">
+            <div class="slide fill" data-url="Proyecto Contador · demo con datos ficticios" data-label="Herramienta para contadores" data-name="Proyecto Contador">
               <video src="media/demo-contador.mp4" data-poster="media/demo-contador.webp" muted loop playsinline preload="none" width="1280" height="720" aria-label="Demo del Proyecto Contador en computador"></video></div>
           </div></div>
         </div>
@@ -638,11 +638,11 @@ footer a:hover{color:var(--accent-txt);text-decoration:underline}
       <div class="project-head">
         <div class="reveal">
           <h3 class="h2">Proyecto Contador</h3>
-          <p class="kind">Producto propio de automatización, mostrado con datos ficticios</p>
-          <p>Aplicación contable multiempresa que convierte un Excel de 100 facturas en una cola de trabajo clara. Integra las compras con Siigo, concilia el banco y procesa nómina. El sistema hace el trabajo pesado y el contador revisa y aprueba.</p>
+          <p class="kind">Herramienta propia para contadores, mostrada con datos de ejemplo</p>
+          <p>Le ahorra a un contador horas de digitación. Sube el Excel con las facturas del mes y la herramienta las ordena, las pasa a Siigo (su programa de contabilidad), revisa que los pagos coincidan con el extracto del banco y deja lista la nómina. El contador solo revisa y aprueba.</p>
         </div>
         <div class="reveal" style="--d:.1s">
-          <div class="metrics"><div><b>98 %</b><span>menos consultas a la base de datos: responde más rápido (de 2.421 a 33)</span></div><div><b>100</b><span>facturas organizadas por lote</span></div></div>
+          <div class="metrics"><div><b>100</b><span>facturas en un solo paso</span></div><div><b>98 %</b><span>menos trabajo para el computador, así responde más rápido</span></div></div>
           <div class="tags"><span class="tag">UX de producto</span><span class="tag">Python</span><span class="tag">SQLite</span><span class="tag">API Siigo</span></div>
         </div>
       </div>
