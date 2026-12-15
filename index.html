@@ -194,6 +194,7 @@ main>section:not(.hero){content-visibility:auto;contain-intrinsic-size:auto 1000
 .stack b{display:block;color:var(--text)}
 @media(max-width:700px){.stack ul{grid-template-columns:minmax(0,1fr)}}
 .contact-alt{margin-top:12px;font-size:var(--t-small);color:var(--contact-text2)}
+.contact-alt a{display:inline-flex;align-items:center;min-height:44px}
 .foot-cta{display:inline-flex;align-items:center;min-height:44px;font-size:var(--t-h3);font-weight:700;color:var(--accent-txt)}
 .kind{margin:-4px 0 12px;font-weight:600;color:var(--accent-txt)!important}
 @media(max-width:480px){.btns .btn{flex:1 1 100%}}
@@ -258,7 +259,8 @@ main>section:not(.hero){content-visibility:auto;contain-intrinsic-size:auto 1000
 .avatar img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .role{font-size:var(--t-lead);font-weight:500}
 .avail{font-size:var(--t-small);color:var(--text2);margin-top:2px}
-.role strong{font-weight:700;color:var(--accent-txt)}
+.role strong{font-weight:700;color:var(--accent-txt);white-space:nowrap}
+@media(min-width:601px) and (max-width:1100px){.hero .btns .btn{flex:1 1 100%}}
 .hero .lead{max-width:540px;margin-bottom:28px}
 
 /* Escaparate del hero: computador + celular, cambiando de proyecto */
@@ -280,7 +282,7 @@ main>section:not(.hero){content-visibility:auto;contain-intrinsic-size:auto 1000
 .pause .p-play{display:none}.pause[aria-pressed="true"] .p-play{display:block}.pause[aria-pressed="true"] .p-pause{display:none}
 @media(max-width:960px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.hero-media{max-width:720px;width:100%;margin-inline:auto}}
 @media(max-width:520px){.device .phone{width:32%}.showcase-cap{margin-left:0}}
-@media(max-width:400px){.showcase-cap .label{display:none}}
+@media(max-width:400px){.showcase-cap .label{font-size:.72rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.showcase-cap b{font-size:1rem}}
 
 /* Movimiento flotante */
 .float{transform:rotate(var(--rot,0deg))}
@@ -348,6 +350,8 @@ img.slide{height:auto}
 .project+.project{margin-top:clamp(40px,4.5vw,64px)}
 .project-head{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(20px,4vw,64px);align-items:start;margin-bottom:clamp(20px,2.5vw,32px)}
 .project-head .h2{margin:10px 0 12px}
+.project-head p{max-width:65ch}
+#trayectoria .head .lead{max-width:65ch}
 .metrics{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:20px;margin:10px 0 20px}
 .metrics span{display:block;margin-top:6px;line-height:1.4}
 .metrics b{display:block;font-size:var(--t-metric);font-weight:800;line-height:1;letter-spacing:-.03em;color:var(--accent-txt)}
@@ -373,6 +377,10 @@ img.slide{height:auto}
 .pager button:hover{filter:brightness(1.08)}
 .pager button[aria-pressed="true"]{background:var(--pager-on-bg);color:var(--pager-on-text)}
 .stage-hint{text-align:center;font-size:var(--t-small);font-weight:600;color:var(--text2);margin-top:14px;position:relative;z-index:2}
+@media(max-width:600px){.stage-hint{padding-inline:60px}}
+/* F3: etiqueta sobre cada pantalla mientras está bloqueada, y borde lila cuando se puede recorrer */
+.screen:has(> .manual.locked)::after,.side:has(> .manual.locked)::before{content:attr(data-hint);position:absolute;z-index:4;left:50%;bottom:12px;translate:-50% 0;padding:7px 14px;border-radius:99px;background:rgba(17,11,30,.78);color:#fff;font:600 .78rem/1 var(--font);white-space:nowrap;pointer-events:none;box-shadow:0 6px 18px -6px rgba(0,0,0,.5);transition:opacity .3s}
+.manual:not(.locked){outline:2px solid var(--lila);outline-offset:-2px}
 @media(max-width:700px){
   .stage{padding-bottom:28px}
   .stage .main,.stage.alt .main{width:100%;margin:0}
@@ -454,6 +462,7 @@ footer a:hover{color:var(--accent-txt);text-decoration:underline}
 .to-top.show{opacity:1;transform:none;pointer-events:auto}
 @media(max-width:600px){.to-top{display:none}}
 .wa.away{animation:none;transform:scale(0);pointer-events:none}
+.wa.seen{animation-delay:0s}
 .to-top:hover{transform:translateY(-3px)}
 @keyframes pop{from{transform:scale(0)}to{transform:scale(1)}}
 
@@ -469,6 +478,7 @@ footer a:hover{color:var(--accent-txt);text-decoration:underline}
 .cookie .btn{min-height:44px;padding:0 14px;font-size:var(--t-small);border-width:1.5px}
 .cookie a{display:inline-flex;align-items:center;min-height:44px;font-size:var(--t-small);font-weight:600}
 
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
 :focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:6px}
 
 @media (prefers-reduced-motion:reduce){
@@ -574,7 +584,7 @@ footer a:hover{color:var(--accent-txt);text-decoration:underline}
       <p class="hero-links"><a class="cv-link" href="CV_Emmanuel_Robles.pdf" download>Descargar mi CV (PDF)</a><a class="cv-link" href="https://github.com/emmanuel-robles-dev" target="_blank" rel="noopener">Ver mi GitHub</a></p>
     </div>
 
-    <div class="hero-media" data-carousel data-interval="10000">
+    <div class="hero-media" data-carousel data-interval="14000">
       <div class="device lap3d"><div class="lap-tilt"><div class="lid"><div class="browser">
           <div class="bar"><i></i><i></i><i></i><em data-url>vacacionesmedellin.com.co</em></div>
           <div class="screen"><div class="scroller auto">
@@ -767,6 +777,7 @@ footer a:hover{color:var(--accent-txt);text-decoration:underline}
       <details><summary>¿Trabajas de forma remota?</summary><p>Sí. Trabajo desde Medellín, Colombia (hora GMT-5), con clientes y equipos de cualquier país.</p></details>
       <details><summary>¿En qué idiomas puedo trabajar contigo?</summary><p>Español nativo e inglés nivel B2: puedo leer documentación, escribir y tener reuniones en inglés.</p></details>
       <details><summary>¿Qué tipo de trabajo aceptas?</summary><p>Proyectos freelance por entrega, y también vacantes remotas de medio tiempo o tiempo completo como desarrollador Full Stack, frontend o de automatización.</p></details>
+      <details><summary>¿Cuánto cuesta y cuánto se demora?</summary><p>Depende de lo que necesites: no es lo mismo una página sencilla que una tienda o una herramienta a la medida. Antes de empezar te envío una propuesta con el costo y los tiempos, sin compromiso.</p></details>
       <details><summary>¿Cómo empezamos un proyecto?</summary><p>Escríbeme por WhatsApp o correo contándome qué necesitas. Te hago algunas preguntas y te envío una propuesta con alcance, tiempos y costo antes de empezar.</p></details>
       <details><summary>¿Te encargas del sitio después de publicarlo?</summary><p>Sí, si lo necesitas: hosting en Hostinger, dominio, certificados, copias de seguridad, actualizaciones y cambios de contenido.</p></details>
     </div>
@@ -780,7 +791,7 @@ footer a:hover{color:var(--accent-txt);text-decoration:underline}
         <a class="btn" href="mailto:roblesvargasemmanuel@gmail.com">Enviar un correo</a>
         <a class="btn" href="CV_Emmanuel_Robles.pdf" download>Descargar CV</a>
       </div>
-      <div class="contact-mail"><span>roblesvargasemmanuel@gmail.com</span><button class="copy" id="copy-mail" data-copy="roblesvargasemmanuel@gmail.com">Copiar correo</button></div>
+      <div class="contact-mail"><span>roblesvargasemmanuel@gmail.com</span><button class="copy" id="copy-mail" data-copy="roblesvargasemmanuel@gmail.com">Copiar correo</button><span class="sr-only" id="copy-status" aria-live="polite"></span></div>
       <p class="contact-alt">WhatsApp: +57 323 962 3171 · <a href="https://github.com/emmanuel-robles-dev" target="_blank" rel="noopener">GitHub</a></p>
     </div>
   </div>
@@ -987,6 +998,8 @@ document.querySelectorAll('[data-carousel]').forEach(car => {
     m.addEventListener('keydown', () => m.classList.remove('locked'));
   });
   const touch = matchMedia('(pointer:coarse)').matches;
+  document.querySelectorAll('.manual').forEach(m => m.parentElement.dataset.hint = touch ? 'Toca para recorrer' : 'Clic para recorrer');
+  addEventListener('keydown', e => { if (e.key === 'Escape') document.querySelectorAll('.manual').forEach(m => m.classList.add('locked')); });
   document.querySelectorAll('.stage-hint').forEach(h => h.textContent = touch
     ? 'Toca la pantalla del computador o del celular para recorrer la página con el dedo'
     : 'Haz clic en la pantalla del computador o del celular para recorrer la página');
@@ -999,12 +1012,13 @@ document.querySelectorAll('.hero, .stage').forEach(el => offIO.observe(el));
 // Copiar correo
 const copyBtn = document.getElementById('copy-mail');
 copyBtn.addEventListener('click', async () => {
-  try { await navigator.clipboard.writeText(copyBtn.dataset.copy); copyBtn.textContent = (window.t || String)('¡Copiado!'); }
+  try { await navigator.clipboard.writeText(copyBtn.dataset.copy); copyBtn.textContent = (window.t || String)('¡Copiado!'); document.getElementById('copy-status').textContent = copyBtn.textContent; }
   catch (e) {
     // Si no se pudo copiar, deja el correo seleccionado para copiarlo con Ctrl+C
     const r = document.createRange(); r.selectNodeContents(copyBtn.previousElementSibling);
     getSelection().removeAllRanges(); getSelection().addRange(r);
     copyBtn.textContent = (window.t || String)('Ya está seleccionado: cópialo');
+    document.getElementById('copy-status').textContent = copyBtn.textContent;
   }
   setTimeout(() => copyBtn.textContent = (window.t || String)('Copiar correo'), 5000);
 });
@@ -1032,7 +1046,15 @@ if (!store.get('aviso-visto')) {
 
 // El botón flotante de WhatsApp se esconde mientras se ve el del inicio
 const waFab = document.querySelector('.fab.wa'), heroBtns = document.querySelector('.hero .btns');
-new IntersectionObserver(([e]) => waFab.classList.toggle('away', e.isIntersecting)).observe(heroBtns);
+// y también cuando se ve la tarjeta de contacto o el pie, que ya tienen el suyo
+{
+  const seen = new Set(), fabIO = new IntersectionObserver(es => {
+    es.forEach(e => e.isIntersecting ? seen.add(e.target) : seen.delete(e.target));
+    waFab.classList.toggle('away', seen.size > 0);
+  });
+  [heroBtns, document.querySelector('#contacto .btns'), document.querySelector('footer')].forEach(el => el && fabIO.observe(el));
+  waFab.addEventListener('animationend', () => waFab.classList.add('seen'), { once: true });
+}
 document.getElementById('cookie-ok').addEventListener('click', () => { cookie.classList.remove('show'); store.set('aviso-visto', '1'); });
 </script>
 
@@ -1227,6 +1249,9 @@ const ES_EN = {
   "Sin cookies de rastreo": "No tracking cookies",
   "Este sitio no usa cookies, analítica ni publicidad. Solo guarda en tu navegador si prefieres el modo oscuro, el idioma y que ya viste este aviso.": "This site uses no cookies, analytics or ads. It only stores in your browser whether you prefer dark mode, your language and that you've seen this notice.",
   "Entendido": "Got it",
+  "Clic para recorrer": "Click to browse", "Toca para recorrer": "Tap to browse",
+  "¿Cuánto cuesta y cuánto se demora?": "How much does it cost and how long does it take?",
+  "Depende de lo que necesites: no es lo mismo una página sencilla que una tienda o una herramienta a la medida. Antes de empezar te envío una propuesta con el costo y los tiempos, sin compromiso.": "It depends on what you need: a simple website is not the same as an online store or a custom tool. Before we start, I send you a proposal with the cost and timeline, with no commitment.",
   "Política de cookies": "Cookie policy"
 };
 const norm = s => s.replace(/\s+/g, ' ').trim();
@@ -1241,7 +1266,7 @@ const META = {
   es: document.querySelector('meta[name="description"]').content,
   en: 'Emmanuel Robles: Full Stack developer in Medellín, Colombia. I design and build websites and web apps end to end, automate processes with AI, edit video and do SEO marketing.'
 };
-const ATTRS = ['aria-label', 'alt', 'title', 'data-label', 'data-name'];
+const ATTRS = ['aria-label', 'alt', 'title', 'data-label', 'data-name', 'data-hint'];
 const swap = (s, map) => { const n = norm(s); if (!n || !map[n]) return null; return s.replace(s.trim(), () => map[n]); };
 
 function setLang(next){
