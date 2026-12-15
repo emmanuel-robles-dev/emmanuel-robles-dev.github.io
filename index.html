@@ -40,7 +40,7 @@
   --proj-bg:#1C1331; --proj-card:#2A1F45;
   --contact-bg:linear-gradient(135deg,#BC9FE0,#C8B6E2 45%,#E2CCEA); --contact-text:#21163A; --contact-text2:#4A3C66;
   --blob:.8;
-  --lap-a:#e9e4f3; --lap-b:#c9bfdd; --lap-edge:#b3a8cc; --lap-keys:#cfc6e1; --lap-key:#d6cee6; --lap-gap:#c3b8d8; --lap-pad:#ddd5ea;
+
 
   --font:"Chillax",system-ui,-apple-system,"Segoe UI",sans-serif;
   --t-display:clamp(2.6rem,1.5rem + 4vw,4.75rem);
@@ -68,7 +68,7 @@
   --stage-bg:radial-gradient(120% 90% at 0% 0%,#3A2C5C,transparent 60%),radial-gradient(100% 90% at 100% 100%,#2E2150,transparent 60%),#221839;
   --pager-bg:rgba(255,255,255,.08); --pager-text:#EEE8F8; --pager-on-bg:#BC9FE0; --pager-on-text:#21163A;
   --blob:.3; color-scheme:dark;
-  --lap-a:#3a2f55; --lap-b:#2a2140; --lap-edge:#4d4070; --lap-keys:#2f2549; --lap-key:#352a52; --lap-gap:#2a2142; --lap-pad:#3b3060;
+
 }
 @media (prefers-color-scheme:dark){
   :root:not([data-theme="light"]){
@@ -82,7 +82,7 @@
     --stage-bg:radial-gradient(120% 90% at 0% 0%,#3A2C5C,transparent 60%),radial-gradient(100% 90% at 100% 100%,#2E2150,transparent 60%),#221839;
     --pager-bg:rgba(255,255,255,.08); --pager-text:#EEE8F8; --pager-on-bg:#BC9FE0; --pager-on-text:#21163A;
     --blob:.3; color-scheme:dark;
-    --lap-a:#3a2f55; --lap-b:#2a2140; --lap-edge:#4d4070; --lap-keys:#2f2549; --lap-key:#352a52; --lap-gap:#2a2142; --lap-pad:#3b3060;
+
   }
 }
 
@@ -206,10 +206,6 @@ main>section:not(.hero){content-visibility:auto;contain-intrinsic-size:auto 1000
   .hero h1{order:2}
   .hero .hero-media{order:3;margin-bottom:20px}
   .hero .who{order:4}.hero .lead{order:5}.hero .btns{order:6}.hero .hero-links{order:7}
-  .lap3d{perspective:none;padding:0}
-  .lap-tilt{width:100%;margin:0;transform:none}
-  .lid{animation:none;transform:none}
-  .lap-base{display:none}
   .showcase-cap{margin-top:12px}
 }
 /* Íconos de línea */
@@ -473,20 +469,23 @@ footer a:hover{color:var(--accent-txt);text-decoration:underline}
   section{padding-block:24px}
 }
 
-/* Portátil 3D en CSS: la tapa se abre al cargar y se inclina con el mouse */
-.lap3d{perspective:1500px;padding:2% 0 10%}
-.lap-tilt{position:relative;width:76%;margin-inline:auto 4%;transform-style:preserve-3d;transform:rotateX(var(--rx,12deg)) rotateY(var(--ry,-14deg));transition:transform .6s cubic-bezier(.2,.7,.2,1)}
-.lap3d .browser{width:100%;margin:0}
-.lid{position:relative;z-index:2;transform-origin:50% 100%;transform:rotateX(-6deg);animation:lidOpen 1.8s cubic-bezier(.2,.8,.2,1) .2s both}
-@keyframes lidOpen{from{transform:rotateX(-92deg)}to{transform:rotateX(-6deg)}}
-.lid .browser{border:11px solid #1b1430;border-bottom-width:16px;border-radius:20px 20px 8px 8px;box-shadow:0 0 0 1.5px #5a4c78,0 60px 90px -40px rgba(33,22,58,.55)}
-.lid .browser::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:linear-gradient(115deg,rgba(255,255,255,.22) 0%,rgba(255,255,255,0) 38%)}
-.lap-base{position:relative;z-index:1;height:0;padding-bottom:62%;margin:0 -9% -44%;/* el margen negativo quita el hueco que deja la base girada */transform-origin:50% 0;transform:rotateX(72deg);border-radius:6px 6px 22px 22px;
-  background:linear-gradient(180deg,var(--lap-a),var(--lap-b));box-shadow:inset 0 0 0 1.5px var(--lap-edge),0 40px 60px -30px rgba(33,22,58,.45)}
-.lap-base i{position:absolute;left:9%;right:9%;top:8%;height:52%;border-radius:8px;background:repeating-linear-gradient(90deg,var(--lap-key) 0 7%,var(--lap-gap) 7% 7.6%),var(--lap-keys);opacity:.8}
-.lap-base::after{content:"";position:absolute;left:34%;right:34%;bottom:9%;height:24%;border-radius:8px;background:var(--lap-pad);box-shadow:inset 0 0 0 1px var(--lap-edge)}
-@media(max-width:960px){.lap-tilt{width:84%;margin-inline:auto;--ry:-6deg}.lap-base{margin-bottom:-49%}}
+/* Pantalla flotante: tu página en un vidrio que flota, se refleja en el piso y gira siguiendo el mouse */
+.lap3d{perspective:1400px;padding:2% 0 17%}
+.lap-tilt{position:relative;width:86%;margin-inline:auto 2%;transform-style:preserve-3d;transform:rotateX(var(--rx,8deg)) rotateY(var(--ry,-16deg));transition:transform .6s cubic-bezier(.2,.7,.2,1)}
+.lid{position:relative;padding:10px;border-radius:18px;background:linear-gradient(160deg,rgba(255,255,255,.22),rgba(255,255,255,.05));
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.25),0 0 0 1px rgba(0,0,0,.25),0 50px 80px -30px rgba(0,0,0,.7);
+  -webkit-box-reflect:below 12px linear-gradient(transparent 72%,rgba(255,255,255,.22));
+  animation:floatIn 1s cubic-bezier(.2,.8,.2,1) .15s both}
+[data-theme="light"] .lid{background:linear-gradient(160deg,rgba(255,255,255,.9),rgba(255,255,255,.45));box-shadow:inset 0 0 0 1px rgba(255,255,255,.9),0 0 0 1px rgba(33,22,58,.12),0 50px 80px -30px rgba(33,22,58,.45)}
+@media (prefers-color-scheme:light){:root:not([data-theme="dark"]) .lid{background:linear-gradient(160deg,rgba(255,255,255,.9),rgba(255,255,255,.45));box-shadow:inset 0 0 0 1px rgba(255,255,255,.9),0 0 0 1px rgba(33,22,58,.12),0 50px 80px -30px rgba(33,22,58,.45)}}
+@keyframes floatIn{from{opacity:0;transform:translateY(26px)}}
+.lap3d .browser{position:relative;width:100%;margin:0;border-radius:10px;box-shadow:none;background:#111114}
+.lap3d .bar{display:none}
+.lid .browser::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:linear-gradient(120deg,rgba(255,255,255,.12) 0%,rgba(255,255,255,0) 38%)}
+@media(max-width:960px){.lap-tilt{width:88%;margin-inline:auto;--ry:-8deg}}
 @media (prefers-reduced-motion:reduce){.lid{animation:none}.lap-tilt{transition:none}}
+/* Celular: la pantalla de frente y sin giro */
+@media(max-width:600px){.lap3d{perspective:none;padding:0 0 18%}.lap-tilt{width:100%;margin:0;transform:none}}
 </style>
 </head>
 <body>
@@ -553,7 +552,7 @@ footer a:hover{color:var(--accent-txt);text-decoration:underline}
               <video src="media/demo-contador.mp4" data-poster="media/demo-contador.webp" muted loop playsinline preload="none" width="1280" height="720" aria-label="Demo del Proyecto Contador en computador"></video></div>
           </div></div>
         </div>
-        </div><div class="lap-base"><i></i></div></div>
+        </div></div>
       </div>
       <div class="showcase-cap" aria-live="off">
         <div class="txt"><span class="label" data-cap-label>Sitio web de turismo</span><b data-cap-name>Vacaciones Medellín</b></div>
@@ -989,12 +988,16 @@ document.getElementById('cookie-ok').addEventListener('click', () => { cookie.cl
 </script>
 
 <script>
-{ // El portátil del hero se inclina siguiendo el mouse
-const hero=document.querySelector('.hero'),tilt=document.querySelector('.lap-tilt');
-if(hero&&tilt&&!matchMedia('(prefers-reduced-motion: reduce)').matches&&matchMedia('(pointer:fine)').matches){
-  hero.addEventListener('pointermove',e=>{const r=hero.getBoundingClientRect();const x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;
-    tilt.style.setProperty('--ry',(-16+x*22).toFixed(1)+'deg');tilt.style.setProperty('--rx',(10-y*12).toFixed(1)+'deg');});
-  hero.addEventListener('pointerleave',()=>{tilt.style.removeProperty('--ry');tilt.style.removeProperty('--rx');});
+// La pantalla del inicio se inclina siguiendo el mouse
+{
+const hero = document.querySelector('.hero'), tilt = document.querySelector('.lap-tilt');
+if (hero && tilt && !matchMedia('(prefers-reduced-motion: reduce)').matches && matchMedia('(pointer:fine)').matches) {
+  hero.addEventListener('pointermove', e => {
+    const r = hero.getBoundingClientRect(), x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5;
+    tilt.style.setProperty('--ry', (-16 + x * 24).toFixed(1) + 'deg');
+    tilt.style.setProperty('--rx', (8 - y * 12).toFixed(1) + 'deg');
+  });
+  hero.addEventListener('pointerleave', () => { tilt.style.removeProperty('--ry'); tilt.style.removeProperty('--rx'); });
 }
 }
 </script>
